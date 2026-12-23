@@ -20,32 +20,31 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.function.Consumer;
-
 @Mixin(LivingEntity.class)
 public abstract class EntityItemDropMixin extends Entity {
     @Shadow
-    public abstract Player getLastHurtByPlayer();
+    public abstract ResourceKey<LootTable> getLootTable();
 
-    @Inject(method = "dropFromLootTable(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;ZLnet/minecraft/resources/ResourceKey;Ljava/util/function/Consumer;)V",
+    @Shadow
+    public Player lastHurtByPlayer;
+
+    @Inject(method = "dropFromLootTable(Lnet/minecraft/world/damagesource/DamageSource;Z)V",
             at = @At("HEAD"), cancellable = true)
-    private void generateEntityItemDropEvent(ServerLevel level, DamageSource source, boolean causedByPlayer,
-            ResourceKey<LootTable> identifier, Consumer<ItemStack> consumer, CallbackInfo ci) {
-        
+    private void generateEntityItemDropEvent(DamageSource source, boolean causedByPlayer, CallbackInfo ci) {
+        ServerLevel level = (ServerLevel) super.level();
         LootParams.Builder builder = new LootParams.Builder(level)
                 .withParameter(LootContextParams.THIS_ENTITY, (LivingEntity) (Object) this)
                 .withParameter(LootContextParams.ORIGIN, position())
                 .withParameter(LootContextParams.DAMAGE_SOURCE, source)
-                .withOptionalParameter(LootContextParams.ATTACKING_ENTITY, source.getEntity())
-                .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, source.getDirectEntity());
-        Player lastDamagePlayer = getLastHurtByPlayer();
-        if (causedByPlayer && lastDamagePlayer != null) {
-            builder.withParameter(LootContextParams.LAST_DAMAGE_PLAYER, lastDamagePlayer)
-                    .withLuck(lastDamagePlayer.getLuck());
+                .withOptionalParameter(LootContextParams.KILLER_ENTITY, source.getEntity())
+                .withOptionalParameter(LootContextParams.DIRECT_KILLER_ENTITY, source.getDirectEntity());
+        if (causedByPlayer && lastHurtByPlayer != null) {
+            builder.withParameter(LootContextParams.LAST_DAMAGE_PLAYER, lastHurtByPlayer)
+                    .withLuck(lastHurtByPlayer.getLuck());
         }
         LootParams lootParams = builder.create(LootContextParamSets.ENTITY);
         boolean shouldDrop = EntityItemDropEvent.EVENT.invoker().onEntityItemDrop(source, causedByPlayer,
-                level.getServer().reloadableRegistries().getLootTable(identifier), lootParams, level,
+                level.getServer().reloadableRegistries().getLootTable(getLootTable()), lootParams, level,
                 itemStack -> super.spawnAtLocation(itemStack));
         if (!shouldDrop) {
             ci.cancel();

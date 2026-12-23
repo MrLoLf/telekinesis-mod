@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
  * This class only carries the enchantment's registry id.
  */
 public final class TelekinesisEnchantment {
-    public static final ResourceLocation ID = ResourceLocation.parse("telekinesis:telekinesis");
+    public static final ResourceLocation ID = new ResourceLocation("telekinesis", "telekinesis");
 
     private TelekinesisEnchantment() {
     }

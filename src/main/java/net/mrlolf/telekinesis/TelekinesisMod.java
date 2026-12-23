@@ -20,16 +20,16 @@ import java.util.List;
 import static net.minecraft.world.level.block.Block.popResource;
 
 public class TelekinesisMod implements ModInitializer {
-	private static Holder<Enchantment> cachedEnchantment;
+	private static Enchantment cachedEnchantment;
 
-	private static Holder<Enchantment> getEnchantment(Level world) {
+	private static Enchantment getEnchantment(Level world) {
 		if (cachedEnchantment == null) {
 			if (!(world instanceof ServerLevel serverLevel)) {
 				throw new IllegalStateException("Telekinesis enchantment lookup requires a server level");
 			}
 			cachedEnchantment = serverLevel.getServer().registryAccess()
 					.lookupOrThrow(Registries.ENCHANTMENT)
-					.getOrThrow(ResourceKey.create(Registries.ENCHANTMENT, TelekinesisEnchantment.ID));
+					.getOrThrow(ResourceKey.create(Registries.ENCHANTMENT, TelekinesisEnchantment.ID)).value();
 		}
 		return cachedEnchantment;
 	}
