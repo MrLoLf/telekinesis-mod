@@ -1,3 +1,4 @@
 {
-  "enchantment.telekinesis.telekinesis": "Телекинез"
+  "enchantment.telekinesis.telekinesis": "Телекинез",
+  "enchantment.telekinesis.telekinesis.desc": "Выпавшие предметы будут автоматически помещены в инвентарь."
 }

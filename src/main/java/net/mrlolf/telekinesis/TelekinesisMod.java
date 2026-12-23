@@ -9,7 +9,6 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.loot.context.LootContextTypes;
 import net.minecraft.util.math.Box;
 
 import java.util.List;
@@ -76,7 +75,7 @@ public class TelekinesisMod implements ModInitializer {
 			return true;
 		});
 
-		EntityItemDropEvent.EVENT.register((source, causedByPlayer, lootTable, lootContext, world, entityDropStack) -> {
+		EntityItemDropEvent.EVENT.register((identifier, source, causedByPlayer, lootTable, lootContext, world, entityDropStack) -> {
 			if (causedByPlayer) {
 				Entity attacker = source.getAttacker();
 				if (attacker == null) {
@@ -91,7 +90,7 @@ public class TelekinesisMod implements ModInitializer {
 				// TODO: what if the weapon is in off hand?
 				ItemStack playerWeapon = player.getMainHandStack();
 				if (playerWeapon.hasEnchantments() && EnchantmentHelper.getLevel(ENCHANTMENT_TELEKINESIS, playerWeapon) > 0) {
-					lootTable.generateLoot(lootContext.build(LootContextTypes.ENTITY)).forEach(itemStack -> {
+					lootTable.generateLoot(lootContext.build(identifier), itemStack -> {
 						if (!player.getInventory().insertStack(itemStack)) {
 							entityDropStack.dropStack(itemStack);
 						}

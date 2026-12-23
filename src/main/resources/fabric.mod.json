@@ -2,7 +2,6 @@
   "schemaVersion": 1,
   "id": "telekinesis",
   "version": "${version}",
-
   "name": "Telekinesis Enchantment",
   "description": "Adds an enchantment to automatically put any dropped items into your inventory.",
   "authors": [
@@ -18,10 +17,8 @@
     "sources": "https://github.com/MrLoLf/telekinesis-mod.git",
     "issues": "https://github.com/MrLoLf/telekinesis-mod/issues"
   },
-
   "license": "MIT",
   "icon": "assets/telekinesis/icon.png",
-
   "environment": "*",
   "entrypoints": {
     "main": [
@@ -32,9 +29,9 @@
     "telekinesis.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.14.17",
+    "fabricloader": ">=0.15.11",
     "fabric": "*",
-    "minecraft": "1.19.4",
+    "minecraft": "1.20",
     "java": ">=17"
   }
 }
