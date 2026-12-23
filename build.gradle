@@ -7,7 +7,6 @@ version = project.mod_version
 group = project.maven_group
 
 loom {
-	productionNamespace = "official"
 
 	splitEnvironmentSourceSets()
 
@@ -25,7 +24,9 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 mappings loom.officialMojangMappings()
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	modImplementation("net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}") {
+		exclude module: "fabric-rendering-data-v1"
+	}
 }
 
 processResources {
