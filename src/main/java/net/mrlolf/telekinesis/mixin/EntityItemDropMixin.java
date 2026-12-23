@@ -46,7 +46,7 @@ public abstract class EntityItemDropMixin extends Entity {
         LootParams lootParams = builder.create(LootContextParamSets.ENTITY);
         boolean shouldDrop = EntityItemDropEvent.EVENT.invoker().onEntityItemDrop(source, causedByPlayer,
                 level.getServer().reloadableRegistries().getLootTable(identifier), lootParams, level,
-                itemStack -> super.spawnAtLocation(level, itemStack));
+                itemStack -> super.spawnAtLocation(itemStack));
         if (!shouldDrop) {
             ci.cancel();
         }
