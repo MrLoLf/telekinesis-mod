@@ -2,13 +2,13 @@ package net.mrlolf.telekinesis.event;
 
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.entity.Entity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemInstance;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
 @FunctionalInterface
@@ -35,5 +35,5 @@ public interface BlockItemDropEvent {
      * @param drops calculated drops for broken block
      * @return false if normal item drop should not happen
      * */
-    boolean onBlockItemDrop(BlockState state, World world, BlockPos pos, BlockEntity blockEntity, Entity entity, ItemStack stack, List<ItemStack> drops);
+    boolean onBlockItemDrop(BlockState state, Level world, BlockPos pos, BlockEntity blockEntity, Entity entity, ItemInstance stack, List<ItemStack> drops);
 }

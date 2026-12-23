@@ -1,27 +1,15 @@
 package net.mrlolf.telekinesis;
 
-import net.minecraft.enchantment.Enchantment;
-import net.minecraft.enchantment.EnchantmentTarget;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.Identifier;
 
-public class TelekinesisEnchantment extends Enchantment {
-    public TelekinesisEnchantment() {
-        super(Rarity.RARE, EnchantmentTarget.BREAKABLE, new EquipmentSlot[] {EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND});
-        Registry.register(Registries.ENCHANTMENT, new Identifier("telekinesis", "telekinesis"), this);
+/**
+ * Enchantment definition is data-driven in Minecraft 26.4.1:
+ * see data/telekinesis/enchantment/telekinesis.json.
+ * This class only carries the enchantment's registry id.
+ */
+public final class TelekinesisEnchantment {
+    public static final Identifier ID = Identifier.fromNamespaceAndPath("telekinesis", "telekinesis");
+
+    private TelekinesisEnchantment() {
     }
-
-    @Override
-    public int getMinPower(int level) {
-        return 15;
-    }
-
-    @Override
-    public int getMaxPower(int level) {
-        return super.getMinPower(level) + 50;
-    }
-
-
 }

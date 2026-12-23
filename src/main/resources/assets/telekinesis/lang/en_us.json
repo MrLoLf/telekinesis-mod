@@ -1,4 +1,5 @@
 {
   "enchantment.telekinesis.telekinesis": "Telekinesis",
-  "enchantment.telekinesis.telekinesis.desc": "Dropped items will be automatically placed into your inventory."
+  "enchantment.telekinesis.telekinesis.desc": "Dropped items will be automatically placed into your inventory.",
+  "tag.item.telekinesis.enchantable_telekinesis": "Telekinesis-enchantable items"
 }

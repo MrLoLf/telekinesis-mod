@@ -1,6 +1,6 @@
 package net.mrlolf.telekinesis.interfaces;
 
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.core.BlockPos;
 
 public interface PlayerTelekinesisTracker {
     void setLastTelekinesisBreak(BlockPos pos, long tick);

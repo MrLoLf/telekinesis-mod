@@ -1,12 +1,12 @@
 package net.mrlolf.telekinesis.mixin;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
 import net.mrlolf.telekinesis.interfaces.PlayerTelekinesisTracker;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.math.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
-@Mixin(PlayerEntity.class)
+@Mixin(Player.class)
 public abstract class PlayerTelekinesisTrackerMixin implements PlayerTelekinesisTracker {
     @Unique
     private BlockPos lastTelekinesisBreakPos;
