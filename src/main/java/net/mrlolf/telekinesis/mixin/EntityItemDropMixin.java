@@ -1,6 +1,6 @@
 package net.mrlolf.telekinesis.mixin;
 
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -10,6 +10,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootDataId;
+import net.minecraft.world.level.storage.loot.LootDataType;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -23,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LivingEntity.class)
 public abstract class EntityItemDropMixin extends Entity {
     @Shadow
-    public abstract ResourceKey<LootTable> getLootTable();
+    public abstract ResourceLocation getLootTable();
 
     @Shadow
     public Player lastHurtByPlayer;
@@ -44,7 +46,7 @@ public abstract class EntityItemDropMixin extends Entity {
         }
         LootParams lootParams = builder.create(LootContextParamSets.ENTITY);
         boolean shouldDrop = EntityItemDropEvent.EVENT.invoker().onEntityItemDrop(source, causedByPlayer,
-                level.getServer().reloadableRegistries().getLootTable(getLootTable()), lootParams, level,
+                level.getServer().getLootData().getElement(new LootDataId<>(LootDataType.TABLE, getLootTable())), lootParams, level,
                 itemStack -> super.spawnAtLocation(itemStack));
         if (!shouldDrop) {
             ci.cancel();
